@@ -92,15 +92,15 @@ class TranslatorService : Service() {
     }
 
     private fun setupJson(): String {
-        val gen = JSONObject()
-            .put("responseModalities", JSONArray().put("AUDIO"))
-            .put("outputAudioTranscription", JSONObject())
-            .put("translationConfig", JSONObject()
-                .put("targetLanguageCode", lang)
-                .put("echoTargetLanguage", false))
-        return JSONObject().put("setup", JSONObject()
-            .put("model", "models/gemini-3.5-live-translate-preview")
-            .put("generationConfig", gen)).toString()
+     val gen = JSONObject()
+        .put("responseModalities", JSONArray().put("AUDIO"))
+        .put("translationConfig", JSONObject()
+            .put("targetLanguageCode", lang)
+            .put("echoTargetLanguage", false))
+    return JSONObject().put("setup", JSONObject()
+        .put("model", "models/gemini-3.5-live-translate-preview")
+        .put("generationConfig", gen)
+        .put("outputAudioTranscription", JSONObject())).toString()
     }
 
     private fun connect() {
